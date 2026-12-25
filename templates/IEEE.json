@@ -1,0 +1,18 @@
+{
+  "template": "IEEE",
+  "citation_style": "IEEE",
+  "paper_size": "Letter",
+  "margin_cm": 1.78,
+  "font_family": "Times New Roman",
+  "font_size": 10,
+  "line_spacing": 1.0,
+  "columns": 2,
+  "heading_numbering": "roman",
+  "heading_align": "center",
+  "heading_size": 10,
+  "reference_hanging_indent": true,
+  "reference_font_size": 8,
+  "figure_placement": "inline",
+  "table_style": "three-line",
+  "table_font_size": 8
+}

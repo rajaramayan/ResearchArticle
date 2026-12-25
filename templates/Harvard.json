@@ -1,0 +1,18 @@
+{
+  "template": "Harvard",
+  "citation_style": "Harvard",
+  "paper_size": "A4",
+  "margin_cm": 2.54,
+  "font_family": "Times New Roman",
+  "font_size": 12,
+  "line_spacing": 1.5,
+  "columns": 1,
+  "heading_numbering": "none",
+  "heading_align": "left",
+  "heading_size": 13,
+  "reference_hanging_indent": true,
+  "reference_font_size": 12,
+  "figure_placement": "inline",
+  "table_style": "three-line",
+  "table_font_size": 10
+}

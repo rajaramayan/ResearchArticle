@@ -1,0 +1,18 @@
+{
+  "template": "APA",
+  "citation_style": "APA",
+  "paper_size": "A4",
+  "margin_cm": 2.54,
+  "font_family": "Times New Roman",
+  "font_size": 12,
+  "line_spacing": 2.0,
+  "columns": 1,
+  "heading_numbering": "none",
+  "heading_align": "center",
+  "heading_size": 12,
+  "reference_hanging_indent": true,
+  "reference_font_size": 12,
+  "figure_placement": "inline",
+  "table_style": "three-line",
+  "table_font_size": 10
+}

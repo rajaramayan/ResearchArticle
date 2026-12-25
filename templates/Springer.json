@@ -1,0 +1,18 @@
+{
+  "template": "Springer",
+  "citation_style": "Springer",
+  "paper_size": "A4",
+  "margin_cm": 3.5,
+  "font_family": "Times New Roman",
+  "font_size": 10,
+  "line_spacing": 1.0,
+  "columns": 1,
+  "heading_numbering": "decimal",
+  "heading_align": "left",
+  "heading_size": 12,
+  "reference_hanging_indent": true,
+  "reference_font_size": 9,
+  "figure_placement": "inline",
+  "table_style": "three-line",
+  "table_font_size": 9
+}

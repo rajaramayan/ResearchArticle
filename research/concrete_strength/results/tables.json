@@ -1,0 +1,882 @@
+{
+ "tables": {
+  "data": {
+   "title": "Descriptive statistics of the 1,005 unique records",
+   "columns": [
+    "Variable",
+    "Unit",
+    "Mean",
+    "SD",
+    "Minimum",
+    "Median",
+    "Maximum"
+   ],
+   "rows": [
+    [
+     "Cement",
+     "kg/m³",
+     "278.63",
+     "104.35",
+     "102.00",
+     "265.00",
+     "540.00"
+    ],
+    [
+     "Slag",
+     "kg/m³",
+     "72.04",
+     "86.17",
+     "0.00",
+     "20.00",
+     "359.40"
+    ],
+    [
+     "Fly ash",
+     "kg/m³",
+     "55.54",
+     "64.21",
+     "0.00",
+     "0.00",
+     "200.10"
+    ],
+    [
+     "Water",
+     "kg/m³",
+     "182.07",
+     "21.34",
+     "121.75",
+     "185.70",
+     "247.00"
+    ],
+    [
+     "Superplasticizer",
+     "kg/m³",
+     "6.03",
+     "5.92",
+     "0.00",
+     "6.10",
+     "32.20"
+    ],
+    [
+     "Coarse aggregate",
+     "kg/m³",
+     "974.38",
+     "77.58",
+     "801.00",
+     "968.00",
+     "1145.00"
+    ],
+    [
+     "Fine aggregate",
+     "kg/m³",
+     "772.69",
+     "80.34",
+     "594.00",
+     "780.00",
+     "992.60"
+    ],
+    [
+     "Age",
+     "days",
+     "45.86",
+     "63.73",
+     "1.00",
+     "28.00",
+     "365.00"
+    ],
+    [
+     "Compressive strength",
+     "MPa",
+     "35.25",
+     "16.28",
+     "2.33",
+     "33.80",
+     "82.60"
+    ]
+   ]
+  },
+  "random": {
+   "title": "Test performance with record-wise cross-validation (mean ± SD of 15 folds)",
+   "columns": [
+    "Model",
+    "R²",
+    "RMSE (MPa)",
+    "MAE (MPa)",
+    "MAPE (%)"
+   ],
+   "rows": [
+    [
+     "Ridge regression",
+     "0.815 ± 0.012",
+     "6.98 ± 0.43",
+     "5.46 ± 0.29",
+     "19.8 ± 1.8"
+    ],
+    [
+     "k-nearest neighbours",
+     "0.887 ± 0.019",
+     "5.44 ± 0.49",
+     "3.65 ± 0.26",
+     "12.6 ± 1.3"
+    ],
+    [
+     "Support vector regression",
+     "0.908 ± 0.015",
+     "4.92 ± 0.50",
+     "3.33 ± 0.23",
+     "11.0 ± 0.9"
+    ],
+    [
+     "Random forest",
+     "0.917 ± 0.013",
+     "4.66 ± 0.48",
+     "3.26 ± 0.20",
+     "11.6 ± 1.0"
+    ],
+    [
+     "Extra trees",
+     "0.920 ± 0.016",
+     "4.59 ± 0.54",
+     "2.94 ± 0.21",
+     "10.0 ± 0.9"
+    ],
+    [
+     "Gradient boosting",
+     "0.940 ± 0.013",
+     "3.94 ± 0.51",
+     "2.61 ± 0.20",
+     "9.1 ± 0.7"
+    ],
+    [
+     "XGBoost",
+     "0.940 ± 0.010",
+     "3.97 ± 0.44",
+     "2.68 ± 0.21",
+     "9.2 ± 0.8"
+    ],
+    [
+     "Shallow ANN",
+     "0.917 ± 0.013",
+     "4.67 ± 0.45",
+     "3.32 ± 0.20",
+     "11.4 ± 1.0"
+    ],
+    [
+     "Deep ANN",
+     "0.926 ± 0.016",
+     "4.40 ± 0.51",
+     "3.05 ± 0.25",
+     "10.2 ± 1.2"
+    ],
+    [
+     "Simple average",
+     "0.940 ± 0.012",
+     "3.98 ± 0.50",
+     "2.68 ± 0.18",
+     "9.1 ± 0.7"
+    ],
+    [
+     "Blending, trees only",
+     "0.941 ± 0.012",
+     "3.93 ± 0.47",
+     "2.59 ± 0.16",
+     "8.9 ± 0.6"
+    ],
+    [
+     "Blending without deep ANN",
+     "0.940 ± 0.011",
+     "3.97 ± 0.46",
+     "2.65 ± 0.16",
+     "9.0 ± 0.6"
+    ],
+    [
+     "Hybrid blending",
+     "0.941 ± 0.012",
+     "3.92 ± 0.46",
+     "2.61 ± 0.14",
+     "8.8 ± 0.6"
+    ],
+    [
+     "Stacking (out-of-fold weights)",
+     "0.943 ± 0.012",
+     "3.84 ± 0.49",
+     "2.56 ± 0.17",
+     "8.7 ± 0.7"
+    ]
+   ]
+  },
+  "grouped": {
+   "title": "Test performance with mixture-grouped cross-validation (mean ± SD of 15 folds)",
+   "columns": [
+    "Model",
+    "R²",
+    "RMSE (MPa)",
+    "MAE (MPa)",
+    "MAPE (%)"
+   ],
+   "rows": [
+    [
+     "Ridge regression",
+     "0.805 ± 0.026",
+     "7.10 ± 0.56",
+     "5.56 ± 0.39",
+     "20.2 ± 1.6"
+    ],
+    [
+     "k-nearest neighbours",
+     "0.858 ± 0.034",
+     "6.05 ± 0.82",
+     "4.15 ± 0.57",
+     "14.1 ± 1.6"
+    ],
+    [
+     "Support vector regression",
+     "0.874 ± 0.028",
+     "5.69 ± 0.66",
+     "3.99 ± 0.42",
+     "13.2 ± 1.8"
+    ],
+    [
+     "Random forest",
+     "0.892 ± 0.025",
+     "5.27 ± 0.66",
+     "3.74 ± 0.47",
+     "12.8 ± 1.4"
+    ],
+    [
+     "Extra trees",
+     "0.903 ± 0.023",
+     "4.99 ± 0.64",
+     "3.30 ± 0.44",
+     "11.1 ± 1.2"
+    ],
+    [
+     "Gradient boosting",
+     "0.901 ± 0.026",
+     "5.05 ± 0.70",
+     "3.58 ± 0.47",
+     "11.8 ± 1.4"
+    ],
+    [
+     "XGBoost",
+     "0.895 ± 0.021",
+     "5.21 ± 0.57",
+     "3.74 ± 0.42",
+     "12.4 ± 1.3"
+    ],
+    [
+     "Shallow ANN",
+     "0.871 ± 0.038",
+     "5.74 ± 0.88",
+     "4.25 ± 0.65",
+     "14.2 ± 1.8"
+    ],
+    [
+     "Deep ANN",
+     "0.892 ± 0.037",
+     "5.25 ± 0.95",
+     "3.72 ± 0.60",
+     "12.2 ± 1.8"
+    ],
+    [
+     "Simple average",
+     "0.910 ± 0.022",
+     "4.82 ± 0.65",
+     "3.40 ± 0.42",
+     "11.2 ± 1.3"
+    ],
+    [
+     "Blending, trees only",
+     "0.905 ± 0.020",
+     "4.94 ± 0.56",
+     "3.42 ± 0.42",
+     "11.4 ± 1.4"
+    ],
+    [
+     "Blending without deep ANN",
+     "0.906 ± 0.020",
+     "4.91 ± 0.57",
+     "3.43 ± 0.41",
+     "11.4 ± 1.5"
+    ],
+    [
+     "Hybrid blending",
+     "0.909 ± 0.022",
+     "4.82 ± 0.62",
+     "3.38 ± 0.37",
+     "11.2 ± 1.3"
+    ],
+    [
+     "Stacking (out-of-fold weights)",
+     "0.910 ± 0.023",
+     "4.80 ± 0.66",
+     "3.37 ± 0.43",
+     "11.1 ± 1.3"
+    ]
+   ]
+  },
+  "gap": {
+   "title": "RMSE under the two protocols and the increase for new mixtures",
+   "columns": [
+    "Model",
+    "Record-wise (MPa)",
+    "Mixture-grouped (MPa)",
+    "Increase (MPa)",
+    "Increase (%)"
+   ],
+   "rows": [
+    [
+     "Ridge regression",
+     "6.98",
+     "7.10",
+     "0.12",
+     "1.7"
+    ],
+    [
+     "k-nearest neighbours",
+     "5.44",
+     "6.05",
+     "0.61",
+     "11.2"
+    ],
+    [
+     "Support vector regression",
+     "4.92",
+     "5.69",
+     "0.77",
+     "15.7"
+    ],
+    [
+     "Random forest",
+     "4.66",
+     "5.27",
+     "0.61",
+     "13.1"
+    ],
+    [
+     "Extra trees",
+     "4.59",
+     "4.99",
+     "0.40",
+     "8.8"
+    ],
+    [
+     "Gradient boosting",
+     "3.94",
+     "5.05",
+     "1.10",
+     "28.0"
+    ],
+    [
+     "XGBoost",
+     "3.97",
+     "5.21",
+     "1.23",
+     "31.0"
+    ],
+    [
+     "Shallow ANN",
+     "4.67",
+     "5.74",
+     "1.06",
+     "22.8"
+    ],
+    [
+     "Deep ANN",
+     "4.40",
+     "5.25",
+     "0.85",
+     "19.2"
+    ],
+    [
+     "Simple average",
+     "3.98",
+     "4.82",
+     "0.84",
+     "21.2"
+    ],
+    [
+     "Blending, trees only",
+     "3.93",
+     "4.94",
+     "1.01",
+     "25.6"
+    ],
+    [
+     "Blending without deep ANN",
+     "3.97",
+     "4.91",
+     "0.94",
+     "23.7"
+    ],
+    [
+     "Hybrid blending",
+     "3.92",
+     "4.82",
+     "0.90",
+     "22.9"
+    ],
+    [
+     "Stacking (out-of-fold weights)",
+     "3.84",
+     "4.80",
+     "0.96",
+     "24.9"
+    ]
+   ]
+  },
+  "tests": {
+   "title": "RMSE of each model minus RMSE of hybrid blending (corrected resampled t-test, Holm-adjusted p)",
+   "columns": [
+    "Model",
+    "Record-wise difference (MPa)",
+    "p",
+    "Mixture-grouped difference (MPa)",
+    "p (grouped)"
+   ],
+   "rows": [
+    [
+     "Ridge regression",
+     "3.06",
+     "<0.001",
+     "2.28",
+     "<0.001"
+    ],
+    [
+     "k-nearest neighbours",
+     "1.52",
+     "<0.001",
+     "1.23",
+     "0.003"
+    ],
+    [
+     "Support vector regression",
+     "1.00",
+     "<0.001",
+     "0.87",
+     "0.010"
+    ],
+    [
+     "Random forest",
+     "0.74",
+     "0.001",
+     "0.45",
+     "0.142"
+    ],
+    [
+     "Extra trees",
+     "0.67",
+     "0.002",
+     "0.17",
+     "1.000"
+    ],
+    [
+     "Gradient boosting",
+     "0.02",
+     "1.000",
+     "0.23",
+     "1.000"
+    ],
+    [
+     "XGBoost",
+     "0.05",
+     "1.000",
+     "0.39",
+     "0.093"
+    ],
+    [
+     "Shallow ANN",
+     "0.75",
+     "0.002",
+     "0.91",
+     "0.082"
+    ],
+    [
+     "Deep ANN",
+     "0.48",
+     "0.027",
+     "0.43",
+     "1.000"
+    ],
+    [
+     "Simple average",
+     "0.06",
+     "1.000",
+     "0.00",
+     "1.000"
+    ],
+    [
+     "Blending, trees only",
+     "0.01",
+     "1.000",
+     "0.12",
+     "1.000"
+    ],
+    [
+     "Blending without deep ANN",
+     "0.05",
+     "1.000",
+     "0.09",
+     "1.000"
+    ],
+    [
+     "Stacking (out-of-fold weights)",
+     "-0.08",
+     "1.000",
+     "-0.02",
+     "1.000"
+    ]
+   ]
+  },
+  "weights": {
+   "title": "Blending weights (mean ± SD of 15 folds)",
+   "columns": [
+    "Base model",
+    "Record-wise",
+    "Mixture-grouped",
+    "Folds with a non-zero weight (grouped)"
+   ],
+   "rows": [
+    [
+     "Support vector regression",
+     "0.13 ± 0.16",
+     "0.07 ± 0.11",
+     "8 of 15"
+    ],
+    [
+     "Random forest",
+     "0.02 ± 0.04",
+     "0.03 ± 0.11",
+     "2 of 15"
+    ],
+    [
+     "Extra trees",
+     "0.08 ± 0.09",
+     "0.25 ± 0.20",
+     "12 of 15"
+    ],
+    [
+     "Gradient boosting",
+     "0.39 ± 0.30",
+     "0.19 ± 0.20",
+     "11 of 15"
+    ],
+    [
+     "XGBoost",
+     "0.25 ± 0.23",
+     "0.23 ± 0.27",
+     "10 of 15"
+    ],
+    [
+     "Deep ANN",
+     "0.13 ± 0.14",
+     "0.22 ± 0.22",
+     "10 of 15"
+    ]
+   ]
+  },
+  "seen": {
+   "title": "RMSE inside the record-wise test folds, by whether the mixture also occurred in the training data",
+   "columns": [
+    "Model",
+    "Mixture seen in training (MPa)",
+    "Mixture new (MPa)"
+   ],
+   "rows": [
+    [
+     "Extra trees",
+     "4.56 ± 0.44",
+     "4.54 ± 1.41"
+    ],
+    [
+     "XGBoost",
+     "3.55 ± 0.44",
+     "4.87 ± 1.05"
+    ],
+    [
+     "Deep ANN",
+     "3.77 ± 0.44",
+     "5.71 ± 1.24"
+    ],
+    [
+     "Hybrid blending",
+     "3.52 ± 0.44",
+     "4.80 ± 1.03"
+    ]
+   ]
+  },
+  "bands": {
+   "title": "Errors of hybrid blending for new mixtures, by measured strength",
+   "columns": [
+    "Strength (MPa)",
+    "Records",
+    "MAE (MPa)",
+    "Mean error, predicted − measured (MPa)"
+   ],
+   "rows": [
+    [
+     "0–20",
+     "196",
+     "2.24",
+     "+1.33"
+    ],
+    [
+     "20–40",
+     "449",
+     "3.07",
+     "+0.94"
+    ],
+    [
+     "40–60",
+     "281",
+     "3.78",
+     "-1.17"
+    ],
+    [
+     "60 and above",
+     "79",
+     "6.67",
+     "-4.96"
+    ]
+   ]
+  }
+ },
+ "facts": {
+  "mixtures": 428,
+  "rows": 1005,
+  "seen_share_%": "73.5 ± 3.5",
+  "importance": {
+   "Cement": "12.09 ± 2.21",
+   "Age": "10.09 ± 0.51",
+   "Slag": "6.65 ± 1.55",
+   "Water": "3.18 ± 0.48",
+   "Fly ash": "3.11 ± 1.00",
+   "Fine aggregate": "0.83 ± 0.45",
+   "Superplasticizer": "0.79 ± 0.63",
+   "Coarse aggregate": "0.55 ± 0.48"
+  },
+  "params_grouped": {
+   "Ridge regression": {
+    "{\"alpha\": 1}": 6,
+    "{\"alpha\": 0.1}": 5,
+    "{\"alpha\": 10}": 4
+   },
+   "k-nearest neighbours": {
+    "{\"k\": 5}": 9,
+    "{\"k\": 9}": 5,
+    "{\"k\": 3}": 1
+   },
+   "Support vector regression": {
+    "{\"C\": 3, \"gamma\": 0.1}": 9,
+    "{\"C\": 3, \"gamma\": 0.05}": 4,
+    "{\"C\": 10, \"gamma\": 0.05}": 2
+   },
+   "Random forest": {
+    "{\"f\": 0.4, \"leaf\": 1}": 10,
+    "{\"f\": 0.7, \"leaf\": 1}": 5
+   },
+   "Extra trees": {
+    "{\"f\": 0.6, \"leaf\": 1}": 14,
+    "{\"f\": 1.0, \"leaf\": 1}": 1
+   },
+   "Gradient boosting": {
+    "{\"depth\": 3, \"n\": 800}": 10,
+    "{\"depth\": 5, \"n\": 400}": 2,
+    "{\"depth\": 3, \"n\": 400}": 2,
+    "{\"depth\": 5, \"n\": 800}": 1
+   },
+   "XGBoost": {
+    "{\"depth\": 3, \"n\": 800}": 13,
+    "{\"depth\": 5, \"n\": 400}": 2
+   },
+   "Shallow ANN": {
+    "{\"alpha\": 1.0}": 8,
+    "{\"alpha\": 0.01}": 7
+   },
+   "Deep ANN": {
+    "{\"alpha\": 0.1, \"layers\": [128, 64, 32]}": 12,
+    "{\"alpha\": 0.1, \"layers\": [64, 64, 32, 16]}": 2,
+    "{\"alpha\": 1.0, \"layers\": [64, 64, 32, 16]}": 1
+   }
+  },
+  "best_random": "Gradient boosting",
+  "best_grouped": "Extra trees",
+  "wins_grouped": {
+   "Ridge regression": 15,
+   "k-nearest neighbours": 15,
+   "Support vector regression": 15,
+   "Random forest": 14,
+   "Extra trees": 11,
+   "Gradient boosting": 12,
+   "XGBoost": 15,
+   "Shallow ANN": 15,
+   "Deep ANN": 12,
+   "Simple average": 8,
+   "Blending, trees only": 11,
+   "Blending without deep ANN": 8,
+   "Stacking (out-of-fold weights)": 7
+  },
+  "tests": {
+   "random": {
+    "Ridge regression": [
+     3.0596,
+     14.4551,
+     0.0,
+     0.0
+    ],
+    "k-nearest neighbours": [
+     1.5193,
+     7.6791,
+     0.0,
+     0.0
+    ],
+    "Support vector regression": [
+     0.9956,
+     8.0465,
+     0.0,
+     0.0
+    ],
+    "Random forest": [
+     0.737,
+     5.3506,
+     0.0001,
+     0.001
+    ],
+    "Extra trees": [
+     0.6657,
+     4.9114,
+     0.0002,
+     0.0021
+    ],
+    "Gradient boosting": [
+     0.0208,
+     0.1827,
+     0.8576,
+     1.0
+    ],
+    "XGBoost": [
+     0.0533,
+     0.3673,
+     0.7189,
+     1.0
+    ],
+    "Shallow ANN": [
+     0.7489,
+     4.8802,
+     0.0002,
+     0.0021
+    ],
+    "Deep ANN": [
+     0.4797,
+     3.4611,
+     0.0038,
+     0.0267
+    ],
+    "Simple average": [
+     0.0568,
+     0.5957,
+     0.5609,
+     1.0
+    ],
+    "Blending, trees only": [
+     0.0088,
+     0.1162,
+     0.9091,
+     1.0
+    ],
+    "Blending without deep ANN": [
+     0.0527,
+     1.2874,
+     0.2188,
+     1.0
+    ],
+    "Stacking (out-of-fold weights)": [
+     -0.0768,
+     -1.0154,
+     0.3271,
+     1.0
+    ]
+   },
+   "grouped": {
+    "Ridge regression": [
+     2.281,
+     12.5593,
+     0.0,
+     0.0
+    ],
+    "k-nearest neighbours": [
+     1.2293,
+     4.8997,
+     0.0002,
+     0.0028
+    ],
+    "Support vector regression": [
+     0.8701,
+     4.2151,
+     0.0009,
+     0.0095
+    ],
+    "Random forest": [
+     0.4497,
+     2.6844,
+     0.0178,
+     0.1423
+    ],
+    "Extra trees": [
+     0.1709,
+     1.0867,
+     0.2955,
+     1.0
+    ],
+    "Gradient boosting": [
+     0.2255,
+     1.043,
+     0.3146,
+     1.0
+    ],
+    "XGBoost": [
+     0.3866,
+     2.9621,
+     0.0103,
+     0.0927
+    ],
+    "Shallow ANN": [
+     0.9142,
+     3.0781,
+     0.0082,
+     0.0818
+    ],
+    "Deep ANN": [
+     0.4253,
+     1.5215,
+     0.1504,
+     1.0
+    ],
+    "Simple average": [
+     0.0005,
+     0.0058,
+     0.9955,
+     1.0
+    ],
+    "Blending, trees only": [
+     0.1174,
+     1.0564,
+     0.3087,
+     1.0
+    ],
+    "Blending without deep ANN": [
+     0.0936,
+     1.2216,
+     0.242,
+     1.0
+    ],
+    "Stacking (out-of-fold weights)": [
+     -0.0191,
+     -0.1618,
+     0.8738,
+     1.0
+    ]
+   }
+  }
+ }
+}

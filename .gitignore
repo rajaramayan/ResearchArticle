@@ -1,0 +1,19 @@
+.env
+.streamlit/secrets.toml
+.venv/
+__pycache__/
+*.py[cod]
+data/
+logs/*
+uploads/*
+outputs/*
+!logs/.gitkeep
+!uploads/.gitkeep
+!outputs/.gitkeep
+.pytest_cache/
+.vscode/
+
+# The finished paper is kept in the repository
+!outputs/Concrete_Strength_Paper.*
+# Word lock files
+~$*

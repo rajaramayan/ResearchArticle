@@ -1,0 +1,12 @@
+[client]
+showSidebarNavigation = true
+toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#1f6f8b"
