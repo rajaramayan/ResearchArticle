@@ -33,7 +33,7 @@ If PowerShell blocks the script, use the two commands above.
 
 1. **Notifications:** connect Telegram and email, and send a test message to each.
 2. **Projects:** create a project. Guided mode asks for your decision at seven points. Autonomous mode asks only before the final documents, unless you turn that off.
-3. **Literature** and **Data Analysis:** upload your own papers and datasets, if you have any.
+3. **Literature** and **Data Analysis:** upload your own papers and datasets, if you have any. To analyse data without an API key, choose "Use my settings" under Model settings, save, and press **Run without AI (free)**. You get tables, models and charts, but no written interpretation.
 4. **Projects > Manage project:** start the research.
 5. Decide on requests from the Dashboard when you are notified.
 6. **Final Export:** download the Word, PDF, Markdown and BibTeX files.

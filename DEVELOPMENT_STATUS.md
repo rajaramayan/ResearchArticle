@@ -23,12 +23,14 @@ Updated 25 December 2026. All 17 stages have code and automated tests, but the s
 | 13 | Human approvals | Tested |
 | 14 | Integrity checks | Tested |
 | 15 | Document export | Tested. PDFs viewed; Word files not opened in Word |
-| 16 | Test suite | 93 tests pass |
+| 16 | Test suite | 100 tests pass |
 | 17 | Deployment files and guide | Written. Never deployed |
 
 ## Test results
 
-25 December 2026, Windows 10, Python 3.10.2: **93 passed, 0 failed** in about 2.5 minutes.
+25 December 2026, Windows 10, Python 3.10.2: **98 passed, 0 failed** before the push to GitHub (commit 53f70b1). Selected checks also passed on Supabase PostgreSQL with a stand-in for Claude: autonomous run, job locking, crash recovery, cancelling.
+
+Tests per file in an earlier run of 93 tests (five were added later):
 
 | File | Tests |
 |---|---|
@@ -53,12 +55,17 @@ Live checks without cost:
 - 47 emails were delivered to the test server. A simulated Claude overload was retried successfully.
 - **Found and fixed:** the first visit to a direct address showed "Page not found". The page folder is now `views` instead of `pages` (see `docs/ARCHITECTURE.md`).
 
+## Analysis without AI
+
+The Data Analysis page has a **Run without AI (free)** button. It uses the researcher's model settings, never calls Claude and writes no interpretation. Without a chosen target it computes descriptive statistics only and says so. Two tests were added (100 passed, 0 failed, Python 3.10.2).
+
+Not tested yet: Streamlit Cloud itself, an online worker, real Telegram and email messages.
+
 ## Pending
 
-1. First supervised run with a real Claude key and a low cost limit. Record the cost and judge the writing.
+1. Hosted trial on Streamlit Cloud with an online worker.
 2. Real Telegram and email test messages.
-3. PostgreSQL run, then a hosted trial.
-4. Open an exported Word file in Microsoft Word.
+3. Open an exported Word file in Microsoft Word.
 
 ## Known limits
 

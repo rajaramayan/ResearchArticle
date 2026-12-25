@@ -1,4 +1,6 @@
-"""Agent 6: Data Analysis and Experiments. Claude chooses and interprets; the software calculates."""
+"""Agent 6: Data Analysis and Experiments. Claude chooses and interprets; the software calculates.
+
+With the option `without_ai` Claude is never called: the researcher's settings are used and no interpretation is written."""
 from __future__ import annotations
 
 from typing import Literal
@@ -34,6 +36,7 @@ class DataAnalyst(BaseAgent):
     name, stage, role = "Data Analysis and Experimental Agent", "analysis", ANALYST
 
     def execute(self, ctx: AgentContext) -> AgentResult:
+        free = bool(ctx.options.get("without_ai"))
         with session_scope() as session:
             datasets = [(d.id, d.name, session.get(StoredFile, d.file_id).data, d.config or {}) for d in rows(session, Dataset, ctx.project_id)]
             context = k.join(k.brief(session, ctx.project_id), k.plan(session, ctx.project_id), k.methodology(session, ctx.project_id),
@@ -48,7 +51,13 @@ class DataAnalyst(BaseAgent):
             ctx.check()
             frame = analysis.load_table(name, data)
             output, notes = analysis.explore(frame), []
-            choice = self._choose(ctx, frame, name, config, context)
+            if free and not config.get("target") and config.get("models") != "off":
+                # A target is never guessed: a wrong one would give meaningless models.
+                notes.append("Models were not run, because no target column was chosen. Choose \"Use my settings\" under "
+                             "Model settings, save, and run the analysis again.")
+                choice = None
+            else:
+                choice = self._choose(ctx, frame, name, config, context)
             if choice:
                 self.progress(ctx, f"Running models on {name}: predicting {choice['target']} ({choice['task']}).")
                 try:
@@ -61,8 +70,8 @@ class DataAnalyst(BaseAgent):
             notes += output.notes
             text = "\n\n".join(f"{t.title}\n{markdown_table({'columns': t.columns, 'rows': t.rows})}" for t in output.tables)
             text += "\n\nNotes:\n" + "\n".join(notes)
-            interpretation = self._interpret(ctx, name, text, context)
-            findings += interpretation.key_findings
+            interpretation = None if free else self._interpret(ctx, name, text, context)
+            findings += interpretation.key_findings if interpretation else []
             tables += len(output.tables)
             self._save(ctx, dataset_id, name, output, notes, interpretation)
         return AgentResult(f"{len(datasets)} dataset(s) analysed; {tables} result tables computed.", findings[:5], {"has_results": True})
@@ -93,7 +102,8 @@ class DataAnalyst(BaseAgent):
         return Interpretation(text="No verified interpretation is available. See the computed tables.", key_findings=[])
 
     @staticmethod
-    def _save(ctx: AgentContext, dataset_id: int, name: str, output: analysis.Analysis, notes: list[str], interpretation: Interpretation) -> None:
+    def _save(ctx: AgentContext, dataset_id: int, name: str, output: analysis.Analysis, notes: list[str],
+              interpretation: Interpretation | None) -> None:
         with session_scope() as session:
             old = rows(session, ExperimentResult, ctx.project_id, ExperimentResult.dataset_id == dataset_id,
                        ExperimentResult.origin == "computed")
@@ -110,5 +120,6 @@ class DataAnalyst(BaseAgent):
                 add(kind="figure", title=figure.title, file_id=file.id)
             if notes:
                 add(kind="interpretation", title=f"Processing notes for {name}", content={"text": "\n".join(f"- {n}" for n in notes)})
-            add(kind="interpretation", title=f"Interpretation of {name}",
-                content={"text": interpretation.text, "key_findings": interpretation.key_findings})
+            if interpretation:
+                add(kind="interpretation", title=f"Interpretation of {name}",
+                    content={"text": interpretation.text, "key_findings": interpretation.key_findings})

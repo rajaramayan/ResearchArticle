@@ -132,6 +132,7 @@ class Worker:
             context.options["section"] = job.payload["section"]
             PaperWriter().run(context)
         elif job.kind == "analysis":
+            context.options["without_ai"] = bool(job.payload.get("without_ai"))
             DataAnalyst().run(context)
         elif job.kind == "references":
             ReferenceVerifier().run(context)

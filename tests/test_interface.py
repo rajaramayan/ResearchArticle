@@ -3,7 +3,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from tests.conftest import all_rows, run_worker, status_of
-from database.models import ApprovalRequest, Project
+from database.models import ApprovalRequest, ExperimentResult, Project
 from database.schema import session_scope
 from orchestration import approval_manager
 
@@ -90,3 +90,12 @@ def test_no_folder_named_pages():
     from pathlib import Path
 
     assert not (Path(__file__).parent.parent / "pages").exists()
+
+
+def test_free_analysis_from_the_page(with_dataset, llm):
+    app = page("analysis", with_dataset)
+    next(b for b in app.button if b.label == "Run without AI (free)").click().run()
+    assert not app.exception
+    run_worker(llm)
+    results = all_rows(ExperimentResult)
+    assert any(r.kind == "table" for r in results) and not llm.calls

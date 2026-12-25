@@ -13,7 +13,7 @@ from agents.reference_verifier import ReferenceCorrector, ReferenceVerifier
 from agents.revision_agent import RevisionAgent, response_document
 from tests.conftest import all_rows, record
 from database.models import (
-    AgentExecution, ExperimentResult, LiteratureReview, ManuscriptSection, Paper, Reference, ResearchGap, ResearchNote, ReviewerComment, RevisionRecord,
+    AgentExecution, Dataset, ExperimentResult, LiteratureReview, ManuscriptSection, Paper, Reference, ResearchGap, ResearchNote, ReviewerComment, RevisionRecord,
 )
 from database.schema import session_scope
 from services.errors import FatalError, InvalidModelOutput, ServiceUnavailable
@@ -65,6 +65,22 @@ def test_analyst_computes_numbers_and_discards_invented_ones(with_dataset, llm):
     count = len(results)
     DataAnalyst().run(ctx(with_dataset, llm))  # running again replaces old results
     assert len(all_rows(ExperimentResult)) == count
+
+
+def test_analyst_without_ai_never_calls_claude(with_dataset, llm):
+    free = {"without_ai": True}
+    DataAnalyst().run(ctx(with_dataset, llm))
+    paid = len(llm.calls)
+    DataAnalyst().run(ctx(with_dataset, llm, options=free))  # no target chosen: statistics only, and it says why
+    results = all_rows(ExperimentResult)
+    assert not any("Model performance" in r.title or r.title.startswith("Interpretation") for r in results)
+    assert any(r.kind == "table" for r in results) and "no target column was chosen" in str([r.content for r in results])
+    with session_scope() as session:
+        session.query(Dataset).one().config = {"target": "label", "task": "classification", "exclude": ["id"], "model_names": ["Logistic regression"]}
+    DataAnalyst().run(ctx(with_dataset, llm, options=free))
+    results = all_rows(ExperimentResult)
+    assert any("Model performance" in r.title for r in results) and any(r.kind == "figure" for r in results)
+    assert not any(r.title.startswith("Interpretation") for r in results) and len(llm.calls) == paid
 
 
 def test_analyst_without_data_reports_nothing_was_run(project, llm):

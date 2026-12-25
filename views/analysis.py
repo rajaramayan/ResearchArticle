@@ -46,9 +46,16 @@ def render() -> None:
         for dataset in datasets:
             with common.show_errors():
                 show_dataset(project_id, dataset, active)
-        if datasets and st.button("Run analysis now", disabled=active, help="Uses your Claude API credit to interpret the results."):
-            common.submit(project_id, "analysis")
-            common.done("The analysis was queued.")
+        if datasets:
+            st.caption("Both buttons calculate the statistics, models and charts on this computer and replace the earlier computed results. "
+                       "Without AI, choose the target column under Model settings first, and write the explanation yourself.")
+            free, paid, _ = st.columns([2, 2, 3])
+            if free.button("Run without AI (free)", disabled=active, width="stretch", help="Needs no API key. Models run only for datasets set to \"Use my settings\"."):
+                common.submit(project_id, "analysis", {"without_ai": True})
+                common.done("The free analysis was queued.")
+            if paid.button("Run analysis now", disabled=active, width="stretch", help="Uses your Claude API credit to choose settings and interpret the results."):
+                common.submit(project_id, "analysis")
+                common.done("The analysis was queued.")
     with output:
         if not results:
             st.info("No results yet.")

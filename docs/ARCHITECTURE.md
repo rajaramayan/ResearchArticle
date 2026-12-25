@@ -56,7 +56,7 @@ The frontend never runs agents. It only writes jobs and decisions, so closing th
 | 3 | Literature Review | Papers | Review | Yes | Citation tokens must exist |
 | 4 | Gap Identification | Review, papers | Gaps | Yes | Evidence papers must exist, else marked as hypothesis |
 | 5 | Methodology | Plan, gaps, dataset profile | Methodology | Yes | Schema, completeness |
-| 6 | Data Analysis | Datasets | Results, charts | Choosing and interpreting | All numbers computed by pandas / scikit-learn |
+| 6 | Data Analysis | Datasets | Results, charts | Choosing and interpreting (not used by "Run without AI") | All numbers computed by pandas / scikit-learn |
 | 7 | Paper Writing | All approved content | Manuscript sections | Yes | Citation tokens, numbers |
 | 8 | Reference Verification | Cited papers | Reference status | No | Crossref / DataCite / PubMed lookups |
 | 9 | Peer Review | Manuscript | Comments | Yes | Schema |
